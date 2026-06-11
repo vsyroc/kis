@@ -77,10 +77,9 @@ def search_fasteners(
         total = cur.fetchone()["cnt"]
 
         cur.execute(
-            sql
-            + " ORDER BY (f.params->>'d')::numeric,"
-              " (f.params->>'l')::numeric NULLS LAST"
-              " LIMIT %s OFFSET %s",
+            sql + " ORDER BY (f.params->>'d')::numeric,"
+            " (f.params->>'l')::numeric NULLS LAST"
+            " LIMIT %s OFFSET %s",
             params + [limit, offset],
         )
         rows = [dict(r) for r in cur.fetchall()]
